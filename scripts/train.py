@@ -29,7 +29,7 @@ def get_device():
 def load_split(cfg, fold):
     # Load all five stratified folds
     d = cfg["data"]
-    splits_dir = os.path.join(d["root"], d["splits_dir"])
+    splits_dir = d["splits_dir"]
 
     folds = pd.read_csv(os.path.join(splits_dir, "folds.csv"))
 
