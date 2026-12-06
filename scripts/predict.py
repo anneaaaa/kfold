@@ -57,10 +57,17 @@ def predict(cfg):
 
     # Use all fold checkpoints (fold0.pt ... fold4.pt) if there are any, otherwise best.pt
     ckpt_dir = os.path.join(cfg["output_dir"], "checkpoints")
-    ckpts = sorted(glob.glob(os.path.join(ckpt_dir, "fold*.pt")))
-    if not ckpts:
-        ckpts = [os.path.join(ckpt_dir, "best.pt")]
+    ckpts = [
+        os.path.join(ckpt_dir, f"fold{k}.pt")
+        for k in range(5)
+    ]
 
+    missing = [p for p in ckpts if not os.path.exists(p)]
+
+    if missing:
+        raise FileNotFoundError(
+            f"Missing fold checkpoints: {missing}"
+        )
     out_dir = os.path.join(cfg["output_dir"], "submissions")
     os.makedirs(out_dir, exist_ok=True)
     prob_paths = []

@@ -1,9 +1,9 @@
 data:
-  root: data
+  root: ../an2dl2627
   train_csv: train.csv
   train_img_dir: train
   test_img_dir: test
-  splits_dir: splits
+  splits_dir: /kaggle/working/kfold_splits
   val_fraction: 0.2
   seed: 42
 
@@ -15,9 +15,9 @@ train:
   warmup_epochs: 2
   weight_decay: 0.05
   label_smoothing: 0.1
-  ema_decay: 0.99
-  batch_size: 32
-  debug: false          # true only for local smoke tests
+  ema_decay: 0.998
+  batch_size: 16
+  debug: false
   debug_epochs: 1
 
 output_dir: outputs
